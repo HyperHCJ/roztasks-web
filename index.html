@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RozTasks</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <img id="appLogo" class="logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f59e0b'/%3E%3Ctext x='32' y='42' font-size='30' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%230f172a'%3ER%3C/text%3E%3C/svg%3E" alt="Logo" />
+        <div>
+          <h1 id="appName">RozTasks</h1>
+          <p id="siteTagline" class="muted">Complete tasks &amp; earn rewards</p>
+        </div>
+      </div>
+      <button id="settingsBtn" class="icon-btn" title="Server &amp; Site Settings">⚙️</button>
+    </header>
+
+    <main id="authView" class="card">
+      <h2>Sign In</h2>
+      <p class="muted">New users receive a <strong>5,000</strong> welcome bonus.</p>
+      <form id="authForm">
+        <label>
+          Username or Email
+          <input type="text" id="usernameInput" placeholder="e.g. alex@example.com" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="passwordInput" placeholder="••••••••" required />
+        </label>
+        <button type="submit" class="primary-btn">Sign In / Register</button>
+      </form>
+      <p id="authStatus" class="status"></p>
+    </main>
+
+    <main id="dashboardView" class="hidden">
+      <section class="balance-card">
+        <div class="balance-header">
+          <span class="muted">Account Balance</span>
+          <span id="userBadge" class="badge"></span>
+        </div>
+        <div id="balanceAmount" class="balance-amount">0</div>
+        <div class="balance-actions">
+          <button id="refreshBalanceBtn" class="secondary-btn">Sync Server</button>
+          <button id="logoutBtn" class="danger-btn">Sign Out</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Available Tasks</h3>
+        <div id="taskList" class="task-list"></div>
+      </section>
+
+      <section class="card">
+        <h3>Recent Activity</h3>
+        <ul id="historyList" class="history-list"></ul>
+      </section>
+    </main>
+
+    <section id="settingsModal" class="modal hidden">
+      <div class="modal-content card">
+        <div class="modal-header">
+          <h3>App, Server &amp; Site Info</h3>
+          <button id="closeSettingsBtn" class="icon-btn">✕</button>
+        </div>
+        <form id="settingsForm">
+          <label>
+            App Name
+            <input type="text" id="cfgAppName" placeholder="RozTasks" />
+          </label>
+          <label>
+            Logo URL (or leave default)
+            <input type="url" id="cfgLogoUrl" placeholder="https://example.com/logo.png" />
+          </label>
+          <label>
+            Server API Base URL
+            <input type="url" id="cfgServerUrl" placeholder="https://api.example.com" />
+          </label>
+          <label>
+            Site Info / Tagline
+            <input type="text" id="cfgSiteInfo" placeholder="Complete tasks & earn rewards" />
+          </label>
+          <label>
+            New User Welcome Bonus
+            <input type="number" id="cfgWelcomeBonus" value="5000" min="0" />
+          </label>
+          <button type="submit" class="primary-btn">Save Settings</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
